@@ -1,0 +1,281 @@
+/* =========================
+   Variables y Reset
+   ========================= */
+:root{
+  --color-primary:#007bff;
+  --color-dark:#2c3e50;
+  --color-light:#ffffff;
+  --color-bg:#f4f7f6;
+  --color-text:#333333;
+  --color-border:#e0e0e0;
+
+  /* Estados (base) */
+  --status-low:#3498db;        /* azul */
+  --status-normal:#2ecc71;     /* verde */
+  --status-high:#f39c12;       /* ámbar */
+  --status-very-high:#e74c3c;  /* rojo */
+  --status-extreme:#8e44ad;    /* morado */
+
+  /* Dark theme surfaces */
+  --dark-bg:#121212;
+  --dark-surface:#1e1e1e;
+  --dark-text:#e0e0e0;
+  --dark-header:#0a2a46;
+  --dark-link:#90caf9;
+  --dark-shadow:rgba(255,255,255,0.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* =========================
+   Base
+   ========================= */
+html,body{height:100%}
+body{
+  font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  background-color:var(--color-bg);
+  color:var(--color-text);
+  line-height:1.6;
+}
+
+img{max-width:100%;height:auto}
+.inner{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* =========================
+   Header y navegación
+   ========================= */
+.site-header{
+  background-color:var(--color-light);
+  box-shadow:0 2px 5px rgba(0,0,0,.05);
+  padding:1rem 0;
+  border-bottom:1px solid var(--color-border);
+}
+.site-header .inner{display:flex;justify-content:space-between;align-items:center}
+.site-title{font-size:1.5rem;font-weight:600;color:var(--color-primary)}
+
+.nav-list{list-style:none;display:flex;gap:25px;flex-wrap:wrap}
+.nav-list a{
+  text-decoration:none;
+  color:var(--color-dark);
+  font-weight:500;
+  transition:color .25s ease;
+}
+.nav-list a:hover{color:var(--color-primary)}
+
+/* Botón tema */
+.toggle-theme{
+  background:transparent;
+  border:2px solid var(--color-dark);
+  color:var(--color-dark);
+  padding:8px 15px;
+  border-radius:20px;
+  cursor:pointer;
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  font-size:16px;
+}
+.toggle-theme:hover{
+  background-color:var(--color-dark);
+  color:#fff;
+}
+
+/* =========================
+   Contenido principal
+   ========================= */
+main{padding:3rem 0}
+.dashboard h2{
+  text-align:center;
+  font-size:1.8rem;
+  font-weight:600;
+  color:var(--color-dark);
+  margin-bottom:2rem;
+}
+
+/* =========================
+   Tarjetas
+   ========================= */
+.cards-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.card{
+  background-color:var(--color-light);
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  padding:25px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+  border:1px solid var(--color-border);
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.card h3{
+  font-size:1.3rem;
+  font-weight:600;
+  margin-bottom:15px;
+  color:var(--color-dark);
+}
+
+.card-data-wrapper{margin-bottom:20px;min-height:60px}
+.card-data{
+  font-size:2.2rem;
+  font-weight:700;
+  color:var(--color-primary);
+  line-height:1.2;
+}
+.card-data-placeholder{font-size:.95rem;color:#777;min-height:60px;margin-bottom:20px}
+
+/* Badge de estado (base) */
+.card-status{
+  display:inline-block;
+  font-size:1rem;
+  font-weight:700;
+  padding:6px 12px;
+  border-radius:999px;
+  background-color:#9aa0a6;     /* por defecto (gris) */
+  border:1px solid rgba(0,0,0,.06);
+}
+
+/* Estados (fondos) — consistentes en claro y oscuro */
+.card-status.status-low{background-color:var(--status-low)}
+.card-status.status-normal{background-color:var(--status-normal)}
+.card-status.status-high{background-color:var(--status-high)}
+.card-status.status-very-high{background-color:var(--status-very-high)}
+.card-status.status-extreme{background-color:var(--status-extreme)}
+
+/* Texto del badge según tema: buena legibilidad en ambos */
+body:not(.dark-mode) .card-status{color:#1b1b1f}   /* CLARO: texto oscuro */
+.dark-mode .card-status{color:#111}                 /* OSCURO: texto muy oscuro sobre fondos claros del bloque de abajo */
+
+/* Ajuste de contraste por estado en oscuro (fondos suavizados) */
+.dark-mode .card-status{background-color:#e8eef9;border-color:rgba(0,0,0,.06)}
+.dark-mode .card-status.status-low{background-color:#6fb8ff;color:#08223a}
+.dark-mode .card-status.status-normal{background-color:#9cf0b8;color:#06381c}
+.dark-mode .card-status.status-high{background-color:#ffd18a;color:#3a2506}
+.dark-mode .card-status.status-very-high{background-color:#ff9aa1;color:#3a080b}
+.dark-mode .card-status.status-extreme{background-color:#e4b4ff;color:#2b0f38}
+
+/* Botón de acción */
+.card-link{
+  display:inline-block;
+  text-decoration:none;
+  background-color:var(--color-primary);
+  color:#fff;
+  padding:10px 20px;
+  border-radius:8px;
+  font-weight:600;
+  margin-top:auto;
+  transition:background-color .25s ease,transform .1s ease;
+}
+.card-link:hover{background-color:#0056b3}
+.card-link:active{transform:scale(.98)}
+
+/* Mini tarjetas métricas */
+.card-mini{
+  border:1px solid var(--color-border);
+  border-radius:12px;
+  padding:8px 12px;
+  background:var(--color-light);
+}
+
+/* =========================
+   Botones utilitarios (vistas en vivo)
+   ========================= */
+.btn-primary,.btn-secondary{
+  border:1px solid var(--color-border);
+  border-radius:10px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn-primary{
+  background:#1a1a1f;
+  color:#ececf1;
+}
+.btn-primary:hover{opacity:.95}
+.btn-secondary{
+  background:#ffffff;
+  color:#1a1a1f;
+}
+.btn-secondary:hover{background:#f5f5f5}
+
+/* =========================
+   Footer
+   ========================= */
+.site-footer{
+  text-align:center;
+  padding:2rem 0;
+  background-color:var(--color-dark);
+  color:#fff;
+  margin-top:2rem;
+}
+
+/* =========================
+   Responsivo
+   ========================= */
+@media (max-width:768px){
+  .site-header .inner{flex-direction:column;gap:12px}
+  .site-title{margin-bottom:4px}
+}
+
+/* =========================
+   Tema oscuro
+   (se activa añadiendo .dark-mode al <body>)
+   ========================= */
+.dark-mode{
+  background-color:var(--dark-bg);
+  color:var(--dark-text);
+}
+
+.dark-mode .site-header{
+  background-color:var(--dark-header);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  box-shadow:0 2px 5px var(--dark-shadow);
+}
+.dark-mode .site-title{color:#e6f0ff}
+
+.dark-mode .nav-list a{color:#e9eef6}
+.dark-mode .nav-list a:hover{color:var(--dark-link)}
+
+.dark-mode .toggle-theme{
+  border-color:var(--dark-link);
+  color:var(--dark-link);
+}
+.dark-mode .toggle-theme:hover{
+  background-color:var(--dark-link);
+  color:#0d47a1;
+}
+
+/* Tarjetas en oscuro */
+.dark-mode .card{
+  background-color:var(--dark-surface);
+  border-color:rgba(255,255,255,.08);
+  box-shadow:0 4px 10px var(--dark-shadow);
+}
+.dark-mode .card h3{color:#e8eaf6}
+.dark-mode .card-data{color:#8abaff}
+.dark-mode .card-mini{background:var(--dark-surface);border-color:rgba(255,255,255,.08)}
+
+/* Enlaces/botones */
+.dark-mode .card-link{
+  background-color:#3b82f6;
+  color:#0b0b0c;
+}
+.dark-mode .card-link:hover{background-color:#60a5fa}
+
+/* Links generales en oscuro */
+.dark-mode a{color:var(--dark-link)}
+.dark-mode a:hover{opacity:.9}
+
+/* Imágenes en oscuro (sin filtros raros) */
+.dark-mode img{filter:none}
+
+/* Utilidades */
+.muted{color:#777}
+.dark-mode .muted{color:#b6c1d1}

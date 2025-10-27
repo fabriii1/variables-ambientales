@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Radiación UV en vivo (Open-Meteo) para Costa Rica" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Radiación UV</title>
+
+    <!-- Fuente + preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- ¡OJO!: carpeta es 'CSS' (mayúsculas) -->
+    <link rel="stylesheet" href="./CSS/style.css"/>
+
+    <style>
+        /* refuerzo mínimo por si el CSS tarda */
+        :root{--bd:#242429}
+        body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+        .inner{max-width:1100px;margin:0 auto;padding:16px}
+        .site-header{border-bottom:1px solid var(--bd)}
+        .nav-list{list-style:none;display:flex;gap:.75rem;margin:0;padding:0;flex-wrap:wrap}
+        .nav-list a{text-decoration:none;color:inherit;opacity:.9}
+        .nav-list a:hover{opacity:1;text-decoration:underline}
+        .btn-primary,.btn-secondary{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;cursor:pointer}
+        .btn-primary{background:#1a1a1f;color:#ececf1}
+        .btn-secondary{background:#ffffff;color:#1a1a1f}
+        .card-mini{border:1px solid var(--bd);border-radius:12px;padding:8px 12px}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="inner" style="display:flex;align-items:center;gap:16px">
+        <h1 class="site-title" style="margin:0">☀️Radiación UV</h1>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./Temperatura.html">Temperatura</a></li>
+                <li><a href="./Humedad.html">Humedad</a></li>
+                <li><a href="./Todos.html">Panel combinado</a></li>
+            </ul>
+        </nav>
+        <button class="toggle-theme" id="theme-btn" title="Cambiar tema" type="button">🌓</button>
+    </div>
+</header>
+
+<main>
+    <section class="history-data">
+        <div class="inner">
+            <h2>Datos reales (Open-Meteo): mi ubicación o provincia</h2>
+
+            <div class="controls" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 18px">
+                <button id="btnGeo" class="btn-secondary" type="button">Usar mi ubicación</button>
+
+                <label>Provincia:
+                    <select id="provinceSelect"></select>
+                </label>
+
+                <label>Desde: <input type="date" id="from"></label>
+                <label>Hasta: <input type="date" id="to"></label>
+                <button id="btnLoadLive" class="btn-primary" type="button">Cargar</button>
+            </div>
+
+            <div class="cards" style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px">
+                <div class="card-mini">Máximo: <strong id="maxBox">--</strong></div>
+                <div class="card-mini">Mínimo: <strong id="minBox">--</strong></div>
+                <div class="card-mini">Promedio: <strong id="avgBox">--</strong></div>
+            </div>
+
+            <div style="height:320px;margin-top:12px">
+                <canvas id="chartVar" aria-label="Gráfico del Índice UV" role="img"></canvas>
+            </div>
+            <div style="height:280px;margin-top:12px">
+                <canvas id="chartDaily" aria-label="Promedio diario de Índice UV" role="img"></canvas>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="inner"><p>© 2025 · Proyecto Web Variables Ambientales</p></div>
+</footer>
+
+<!-- Chart.js (global, antes del módulo) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Open-Meteo helper (módulo) -->
+<script type="module">
+    import { initLiveControls } from './js/openmeteo_live.js?v=3';
+    document.addEventListener('DOMContentLoaded', () => {
+      // UV: 'uv_index'
+      initLiveControls({
+        varName: 'uv_index',
+        label: 'Índice UV',
+        ids: {
+          btnGeo: 'btnGeo',
+          provinceSelect: 'provinceSelect',
+          from: 'from',
+          to: 'to',
+          btnLoad: 'btnLoadLive',
+          chartVar: 'chartVar',
+          chartDaily: 'chartDaily',
+          maxBox: 'maxBox',
+          minBox: 'minBox',
+          avgBox: 'avgBox'
+        }
+      });
+    });
+</script>
+
+<!-- Tema oscuro persistente unificado -->
+<script>
+    (function(){
+      const key='theme', btn=document.getElementById('theme-btn');
+      const saved=localStorage.getItem(key);
+      const useLight=(saved==='light'); // por defecto dark
+      document.documentElement.classList.toggle('light',useLight);
+      document.body.classList.toggle('light',useLight);
+      document.body.classList.toggle('dark-mode',!useLight);
+      if(btn){
+        btn.textContent=useLight?'🌙':'☀';
+        btn.addEventListener('click',()=>{
+          const nowLight=!document.body.classList.contains('light');
+          document.documentElement.classList.toggle('light',nowLight);
+          document.body.classList.toggle('light',nowLight);
+          document.body.classList.toggle('dark-mode',!nowLight);
+          localStorage.setItem(key,nowLight?'light':'dark');
+          btn.textContent=nowLight?'🌙':'☀';
+        });
+      }
+    })();
+</script>
+</body>
+</html>
