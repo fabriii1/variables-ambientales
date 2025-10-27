@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Acerca del proyecto Variables Ambientales" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Acerca de | Variables Ambientales</title>
+
+    <!-- Fuente + preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- ¡OJO!: carpeta es 'CSS' (mayúsculas) -->
+    <link rel="stylesheet" href="./CSS/style.css"/>
+
+    <style>
+        /* Refuerzos mínimos por si el CSS tarda */
+        :root{--bd:#242429}
+        body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+        .inner{max-width:1100px;margin:0 auto;padding:16px}
+        .site-header{border-bottom:1px solid var(--bd)}
+        .nav-list{list-style:none;display:flex;gap:.75rem;margin:0;padding:0;flex-wrap:wrap}
+        .nav-list a{text-decoration:none;color:inherit;opacity:.9}
+        .nav-list a:hover{opacity:1;text-decoration:underline}
+        .about .team-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:12px}
+        .about .team-card{border:1px solid var(--bd);border-radius:12px;padding:14px}
+    </style>
+</head>
+
+<body>
+<header class="site-header">
+    <div class="inner" style="display:flex;align-items:center;gap:16px">
+        <h1 class="site-title" style="margin:0">Variables Ambientales</h1>
+
+        <nav>
+            <ul class="nav-list">
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./Temperatura.html">Temperatura</a></li>
+                <li><a href="./Humedad.html">Humedad</a></li>
+                <li><a href="./Radiacion.html">Radiación UV</a></li>
+                <li><a href="./Todos.html">Panel combinado</a></li>
+                <li><a href="./Acercade.html" aria-current="page">Acerca de</a></li>
+                <li><a href="./Contactos.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- Botón modo oscuro -->
+        <button class="toggle-theme" id="theme-btn" title="Cambiar tema" type="button">🌓</button>
+    </div>
+</header>
+
+<main>
+    <section class="about">
+        <div class="inner">
+            <h2>¿Qué es este proyecto?</h2>
+            <p class="about-text">
+                Esta aplicación web muestra <strong>temperatura</strong>, <strong>humedad relativa</strong> e <strong>índice UV</strong>
+                por <em>ubicación actual</em> o por <em>provincias de Costa Rica</em>. Usamos datos reales de
+                <strong>Open-Meteo</strong> (sin API key) y opcionalmente persistimos históricos en <strong>Firebase/Firestore</strong>
+                como “sensores virtuales”. Para pruebas sin conexión contamos con un <strong>dataset sintético</strong> (10 días, cada 30 min).
+            </p>
+
+            <h3>Tecnologías</h3>
+            <ul class="about-list">
+                <li>Frontend: HTML, CSS, JavaScript (módulos) y <em>Chart.js</em>.</li>
+                <li>Datos en vivo: API pública <em>Open-Meteo</em> (temperature_2m, relative_humidity_2m, uv_index).</li>
+                <li>Nube: <em>Firebase/Firestore</em> (lectura desde el front; escrituras con scripts de administración).</li>
+            </ul>
+
+            <h3>Equipo</h3>
+            <div class="team-container">
+                <article class="team-card"><h4>Mariel Herrera</h4></article>
+                <article class="team-card"><h4>Zadkiel Umaña</h4></article>
+                <article class="team-card"><h4>Alexa Rojas</h4></article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="inner">
+        <p>© 2025 · Proyecto Web Variables Ambientales</p>
+    </div>
+</footer>
+
+<!-- Tema oscuro persistente unificado -->
+<script>
+    (function(){
+      const key='theme', btn=document.getElementById('theme-btn');
+      const saved=localStorage.getItem(key);
+      const useLight=(saved==='light'); // por defecto dark
+      document.documentElement.classList.toggle('light',useLight);
+      document.body.classList.toggle('light',useLight);
+      document.body.classList.toggle('dark-mode',!useLight);
+      if(btn){
+        btn.textContent=useLight?'🌙':'☀';
+        btn.addEventListener('click',()=>{
+          const nowLight=!document.body.classList.contains('light');
+          document.documentElement.classList.toggle('light',nowLight);
+          document.body.classList.toggle('light',nowLight);
+          document.body.classList.toggle('dark-mode',!nowLight);
+          localStorage.setItem(key,nowLight?'light':'dark');
+          btn.textContent=nowLight?'🌙':'☀';
+        });
+      }
+    })();
+</script>
+</body>
+</html>

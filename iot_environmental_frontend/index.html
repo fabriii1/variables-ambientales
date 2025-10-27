@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Monitoreo de temperatura, humedad e índice UV con datos en vivo (Open-Meteo) e históricos (Firestore)." />
+    <meta name="author" content="Mariel Herrera, Zadkiel Umaña, Alexa Rojas" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Variables Ambientales</title>
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- Estilos (carpeta 'CSS') -->
+    <link rel="stylesheet" href="./CSS/style.css"/>
+
+    <!-- Refuerzos mínimos por si el CSS tarda -->
+    <style>
+        :root{--bd:#242429;--muted:#6b7280}
+        html,body{margin:0}
+        body{font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+        .inner{max-width:1100px;margin:0 auto;padding:16px}
+        .site-header{border-bottom:1px solid var(--bd);position:sticky;top:0;background:#fff2;backdrop-filter:saturate(1.2) blur(6px);z-index:10}
+        .nav-list{list-style:none;display:flex;gap:.75rem;margin:0;padding:0;flex-wrap:wrap}
+        .nav-list a{text-decoration:none;color:inherit;opacity:.9}
+        .nav-list a:hover{opacity:1;text-decoration:underline}
+        .cards-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+        .card{border:1px solid var(--bd);border-radius:14px;padding:16px}
+        .card .icon{font-size:1.5rem}
+        .card-data{font-size:1.35rem;font-weight:700;margin:.25rem 0}
+        .card-link{display:inline-block;margin-top:.5rem;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;text-decoration:none;color:inherit}
+        .subtle-note{margin-top:.25rem;color:var(--muted);font-size:.95rem}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="inner" style="display:flex;align-items:center;gap:16px">
+        <h1 class="site-title" style="margin:0">Variables Ambientales</h1>
+        <nav aria-label="Principal" style="margin-left:16px">
+            <ul class="nav-list">
+                <li><a href="./index.html" aria-current="page">Inicio</a></li>
+                <li><a href="./Acercade.html">Acerca de</a></li>
+                <li><a href="./Contactos.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <button class="toggle-theme" id="theme-btn" type="button" title="Cambiar tema">🌓</button>
+    </div>
+</header>
+
+<main>
+    <section class="dashboard">
+        <div class="inner">
+            <!-- Título sin tecnicismos -->
+            <h2>Últimas lecturas de tus sensores</h2>
+            <p class="subtle-note">Registros más recientes disponibles: </p>
+
+            <div class="cards-container" aria-live="polite">
+                <!-- Humedad -->
+                <article class="card" aria-labelledby="card-hum">
+                    <div class="icon" aria-hidden="true">💧</div>
+                    <h3 id="card-hum">Humedad</h3>
+                    <div class="card-data-wrapper">
+                        <p class="card-data" id="data-humidity">Cargando…</p>
+                        <span class="card-status" id="status-humidity"></span>
+                    </div>
+                    <a class="card-link" href="./Humedad.html">Abrir vista</a>
+                </article>
+
+                <!-- Temperatura -->
+                <article class="card" aria-labelledby="card-temp">
+                    <div class="icon" aria-hidden="true">🌡️</div>
+                    <h3 id="card-temp">Temperatura</h3>
+                    <div class="card-data-wrapper">
+                        <p class="card-data" id="data-temperature">Cargando…</p>
+                        <span class="card-status" id="status-temperature"></span>
+                    </div>
+                    <a class="card-link" href="./Temperatura.html">Abrir vista</a>
+                </article>
+
+                <!-- Índice UV -->
+                <article class="card" aria-labelledby="card-uv">
+                    <div class="icon" aria-hidden="true">☀️</div>
+                    <h3 id="card-uv">Índice UV</h3>
+                    <div class="card-data-wrapper">
+                        <p class="card-data" id="data-uv">Cargando…</p>
+                        <span class="card-status" id="status-uv"></span>
+                    </div>
+                    <a class="card-link" href="./Radiacion.html">Abrir vista</a>
+                </article>
+
+                <!-- Panel combinado -->
+                <article class="card" aria-labelledby="card-all">
+                    <div class="icon" aria-hidden="true">💧🌡️☀️</div>
+                    <h3 id="card-all">Panel de sensores</h3>
+                    <p class="subtle-note">Gráficas de temperatura, humedad e índice UV por periodo</p>
+                    <a class="card-link" href="./Todos.html">Ver gráficos</a>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="inner">
+        <p>© 2025 · Proyecto Web Variables Ambientales</p>
+    </div>
+</footer>
+
+<!-- Firebase + lógica del home -->
+<script type="module" src="./js/firebase-init.js"></script>
+<script type="module" src="./js/main.js"></script>
+
+<!-- Modo oscuro persistente -->
+<script>
+    (function(){
+      const key='theme', btn=document.getElementById('theme-btn');
+      const saved=localStorage.getItem(key);
+      const useLight=(saved==='light'); // por defecto oscuro
+      document.documentElement.classList.toggle('light',useLight);
+      document.body.classList.toggle('light',useLight);
+      document.body.classList.toggle('dark-mode',!useLight);
+      if(btn){
+        btn.textContent=useLight?'🌙':'☀';
+        btn.addEventListener('click',()=>{
+          const nowLight=!document.body.classList.contains('light');
+          document.documentElement.classList.toggle('light',nowLight);
+          document.body.classList.toggle('light',nowLight);
+          document.body.classList.toggle('dark-mode',!nowLight);
+          localStorage.setItem(key,nowLight?'light':'dark');
+          btn.textContent=nowLight?'🌙':'☀';
+          const m=document.querySelector('meta[name="theme-color"]');
+          if(m) m.setAttribute('content', nowLight ? '#f7f7f9' : '#0b0b0c');
+        });
+      }
+    })();
+</script>
+</body>
+</html>

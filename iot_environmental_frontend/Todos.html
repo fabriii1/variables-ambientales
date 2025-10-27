@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Panel de sensores: temperatura, humedad e índice UV (históricos desde Firestore)" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>💧🌡️☀️ Panel de sensores</title>
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- Estilos (carpeta 'CSS') -->
+    <link rel="stylesheet" href="./CSS/style.css"/>
+    <link rel="stylesheet" href="./CSS/history.css"/>
+
+    <!-- Refuerzos mínimos por si el CSS tarda -->
+    <style>
+        :root{--bd:#242429}
+        body{margin:0;font-family:Poppins,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+        .inner{max-width:1100px;margin:0 auto;padding:16px}
+        .site-header{border-bottom:1px solid var(--bd)}
+        .nav-list{list-style:none;display:flex;gap:.75rem;margin:0;padding:0;flex-wrap:wrap}
+        .nav-list a{text-decoration:none;color:inherit;opacity:.9}
+        .nav-list a:hover{opacity:1;text-decoration:underline}
+        .card-mini{border:1px solid var(--bd);border-radius:12px;padding:8px 12px}
+        .btn-primary{border:1px solid var(--bd);border-radius:10px;padding:8px 12px;background:#1a1a1f;color:#ececf1;cursor:pointer}
+        .subtle-note{margin-top:.25rem;color:#6b7280;font-size:.95rem}
+        .dark-mode .subtle-note{color:#b6c1d1}
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="inner" style="display:flex;align-items:center;gap:16px">
+        <h1 class="site-title" style="margin:0">💧🌡️☀️ Panel de sensores</h1>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./Temperatura.html">Temperatura</a></li>
+                <li><a href="./Humedad.html">Humedad</a></li>
+                <li><a href="./Radiacion.html">Radiación UV</a></li>
+            </ul>
+        </nav>
+        <button class="toggle-theme" id="theme-btn" title="Cambiar tema" type="button">🌓</button>
+    </div>
+</header>
+
+<main>
+    <section class="history-data">
+        <div class="inner">
+            <h2>Elige el sensor y el período</h2>
+            <p class="subtle-note">Visualiza temperatura, humedad e índice UV en un mismo lugar</p>
+
+            <div class="controls" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0 18px">
+                <label>Sensor:
+                    <select id="sensorSel" style="min-width:220px">
+                        <option value="sensor_001">sensor_001</option>
+                    </select>
+                </label>
+
+                <label>Desde: <input type="date" id="from"/></label>
+                <label>Hasta: <input type="date" id="to"/></label>
+                <button id="btnLoad" class="btn-primary" type="button">Actualizar</button>
+            </div>
+
+            <div class="cards" style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px">
+                <div class="card-mini">Temperatura (promedio): <strong id="tAvg">--</strong></div>
+                <div class="card-mini">Humedad (promedio): <strong id="hAvg">--</strong></div>
+                <div class="card-mini">Índice UV (promedio): <strong id="uAvg">--</strong></div>
+            </div>
+
+            <div style="height:290px;margin-top:12px">
+                <canvas id="chartTemp" aria-label="Serie de temperatura (°C)" role="img"></canvas>
+            </div>
+            <div style="height:290px;margin-top:12px">
+                <canvas id="chartHum" aria-label="Serie de humedad relativa (%)" role="img"></canvas>
+            </div>
+            <div style="height:290px;margin-top:12px">
+                <canvas id="chartUV" aria-label="Serie de índice UV" role="img"></canvas>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="inner"><p>© 2025 · Proyecto Web Variables Ambientales</p></div>
+</footer>
+
+<!-- Chart.js (global) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Firebase init (modular v9) -->
+<script type="module" src="./js/firebase-init.js"></script>
+
+<!-- Lógica del panel -->
+<script type="module" src="./js/todos.js?v=5"></script>
+
+<!-- Modo oscuro persistente -->
+<script>
+    (function(){
+      const key='theme', btn=document.getElementById('theme-btn');
+      const saved=localStorage.getItem(key);
+      const useLight=(saved==='light'); // por defecto dark
+      document.documentElement.classList.toggle('light',useLight);
+      document.body.classList.toggle('light',useLight);
+      document.body.classList.toggle('dark-mode',!useLight);
+      if(btn){
+        btn.textContent=useLight?'🌙':'☀';
+        btn.addEventListener('click',()=>{
+          const nowLight=!document.body.classList.contains('light');
+          document.documentElement.classList.toggle('light',nowLight);
+          document.body.classList.toggle('light',nowLight);
+          document.body.classList.toggle('dark-mode',!nowLight);
+          localStorage.setItem(key,nowLight?'light':'dark');
+          btn.textContent=nowLight?'🌙':'☀';
+        });
+      }
+    })();
+</script>
+</body>
+</html>
